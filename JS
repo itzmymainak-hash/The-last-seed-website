@@ -1,0 +1,44 @@
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // Логика для мобильного меню
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    mobileToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        // Меняем иконку (гамбургер на крестик)
+        if (navLinks.classList.contains('active')) {
+            mobileToggle.textContent = '✕';
+        } else {
+            mobileToggle.textContent = '☰';
+        }
+    });
+
+    // Закрывать меню при клике на ссылку (для мобильных)
+    const links = navLinks.querySelectorAll('a');
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            mobileToggle.textContent = '☰';
+        });
+    });
+
+    // Intersection Observer для плавной анимации появления при прокрутке
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15 // Элемент появится, когда на 15% покажется на экране
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target); // Прекращаем следить после появления
+            }
+        });
+    }, observerOptions);
+
+    const fadeElements = document.querySelectorAll('.fade-in');
+    fadeElements.forEach(el => observer.observe(el));
+});
